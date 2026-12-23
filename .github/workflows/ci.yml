@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Generated files are up to date
+        run: |
+          python tools/build_dataset.py
+          python tools/make_dashboard.py
+          python tools/build_dataset.py --check
+          python tools/make_dashboard.py --check
+          git diff --exit-code

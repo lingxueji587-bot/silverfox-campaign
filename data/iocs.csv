@@ -1,0 +1,66 @@
+type,value,name,size,note
+sha256,6D6BA2BC9AD414837826F7278BC3E0116F1AEDA02D0C2284ED65819F5D9180A8,dpr8q2.exe,149320,"host exe, unpacked from ooo.jpg"
+sha256,AFBAA946F34DA2A41218D288461EEA42CB8991F3172B2A3811981061EBF3EF2D,XPSPLOG.dll,4812816,"side-loaded DLL, unpacked from t2t.jpg"
+sha256,8359C28362F9B1361F0768D930508845D0B13615B8246A145FDCD4C6229CB95B,image.png,5124053,"payload with trailing PE, unpacked from t3t.jpg"
+sha256,310A1B9D63AEF275C93B3387A2652EE2261DC1A8E4A8B4537DBE03DBAE79B955,image.dll,5122560,PE from the tail of image.png
+sha256,4F67662AE285337B17E537147E4783A6F307B25D61B362E7908B2595C4188F2A,rundll32.dat!Edge,364544,second-layer PE unpacked from ff4.jpg
+sha256,8A39F8CD0918FB04EBF9E78053DFFB5E15E73F3E48FB1C824A0A13581AC75041,drops.jpg shellcode (x64),26629,trailing shellcode of drops.jpg
+sha256,EF57282C95B373BC7DB949D51C06E5AE54C20A7FC10FA28D3FF2C38466CE01E3,XPSPLOG_loaded_dump.bin,7643136,in-memory image (32-bit)
+sha256,3DFBBE100509FEFC9CE81A74A7BA57EEF498F402B6F983BDDAC8AC1BCD900621,image_loaded_dump.bin,8310784,in-memory image
+sha256,8D0379B49E1BEF29FCE65CF3313739EA818DBD90FA3F87775DD20C3CED6A7370,dpr8q2_tail_rc4.bin,5640,RC4 decrypted host tail
+sha256,45F102081E6671AC26678BB112AC0FBB29801E8FB0AC624915D355B0211E9654,f.dat,879,config table (DWORD-chain XOR)
+sha256,9C90B94E087ADC1EA481591144E122518A3815AC4EB4D74F45BE5F7F06DE7898,f.dat.dec.bin,879,decoded f.dat
+path,C:\Program Files (x86)\<6 random alnum>\<6 random>.exe,,,file path / file name
+path,C:\Windows\Temp\ranchserv.jpg,,,file path / file name
+path,C:\Program Files\Common Files\scvhost.exe,,,file path / file name
+path,C:\Users\Public\ss-cn-hangzhou.aliyuncs.com\qd.d,,,file path / file name
+path,Music\destopbak.,,,file path / file name
+path,T:\Gifxird Wzcvj (o86)\,,,file path / file name
+path,C:\lab\landed\Iuv50J.exe,,,file path / file name
+path,C:\lab\1j55HbLv\6FED315j.exe,,,file path / file name
+path,C:\lab\xps_test\dpr8q2.exe,,,file path / file name
+registry,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,,,registry key
+registry,HKLM\SOFTWARE\Microsoft\Windows Defender\Exclusions\Paths,,,registry key
+registry,SOFTWARE\Microsoft\Windows\CurrentVersion\Run,,,registry key
+registry,SOFTWARE\JDBCC,,,registry key
+registry,HKLM\SOFTWARE\Policies\Microsoft\Windows\System\ConsentPromptBehaviorAdmin,,,registry key
+registry,HKCU\Software\Micrkusite,,,registry key
+registry_value,ehost,,,HKCU\Software\Micrkusite value name
+registry_value,ehost1,,,HKCU\Software\Micrkusite value name
+registry_value,ehost2,,,HKCU\Software\Micrkusite value name
+registry_value,dint,,,HKCU\Software\Micrkusite value name
+registry_value,assion,,,HKCU\Software\Micrkusite value name
+registry_value,ftime,,,HKCU\Software\Micrkusite value name
+service,TCLService,,,kernel-driver service
+scheduled_task,Task1,,,scheduled task
+scheduled_task,MicrosoftEdgeUpdateTask<6-8 alnum>,,,scheduled task
+device,\\.\TrueSight,,,driver device path
+ioctl,0x22E044,,,DeviceIoControl code
+ip,8.218.106.149,,,"final C2, TCP/7000"
+domain,2027mz.oss-cn-hangzhou.aliyuncs.com,,,OSS config/payload endpoint
+domain,xi12gd.oss-cn-beijing.aliyuncs.com,,,OSS config/payload endpoint
+url_path,/gp.dat,,,URL suffix used on the OSS host
+url_path,/f.dat,,,URL suffix used on the OSS host
+url_path,/drops.jpg,,,URL suffix used on the OSS host
+url_path,/ooo.jpg,,,URL suffix used on the OSS host
+url_path,/t2t.jpg,,,URL suffix used on the OSS host
+url_path,/t3t.jpg,,,URL suffix used on the OSS host
+url_path,/ff4.jpg,,,URL suffix used on the OSS host
+user_agent,OneDrive,,,HTTP User-Agent (masquerade)
+export,XPSPLOG_1,,,PE export name
+export,XPSPLOG_2,,,PE export name
+export,XPSPLOG_3,,,PE export name
+export,XPSPLOG_4,,,PE export name
+export,XPSPLOG_5,,,PE export name
+export,XPSPLOG_6,,,PE export name
+export,XPSPLOG_7,,,PE export name
+export,XPSPLOG_8,,,PE export name
+export,PhilipsCoInitialize,,,PE export name
+export,Edge,,,PE export name
+pdb,F:\4.7.471.07\Sources\_bin\32\Release\PhilipsSpeechDriverConfiguration.pdb,,,PDB path
+mutex,Global\MyApp_ElevatedMutex,,,mutex name
+mutex,Global\MyApp_ElevatedReady,,,mutex name
+guid,2FABA4C7-4DA9-4013-9697-20CC3FD40F85,,,CLSID / IID / interface reference
+guid,0F87369F-A4E5-4CFC-BD3E-73E6154572DD,,,CLSID / IID / interface reference
+guid,4C3D624D-FD6B-49A3-B9B7-09CB3CD3F047,,,CLSID / IID / interface reference
+guid,86D35949-83C9-4044-B424-DB363231FD0C,,,CLSID / IID / interface reference

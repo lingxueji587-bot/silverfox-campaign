@@ -1,0 +1,602 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-23",
+  "family": "SilverFox / ValleyRAT",
+  "sources": [
+    "SILVERFOX_TAD_DELIVERY_20261214.md (sections 1-360)",
+    "SILVERFOX_IOC_LIST_20261217.md",
+    "SILVERFOX_C2_PROTOCOL_FULL.md",
+    "SILVERFOX_BYOVD_20261214.md"
+  ],
+  "ioc_counts": {
+    "sha256": 11,
+    "path": 9,
+    "registry": 6,
+    "registry_value": 6,
+    "service": 1,
+    "scheduled_task": 2,
+    "device": 1,
+    "ioctl": 1,
+    "ip": 1,
+    "domain": 2,
+    "url_path": 7,
+    "user_agent": 1,
+    "export": 10,
+    "pdb": 1,
+    "mutex": 2,
+    "guid": 4
+  },
+  "iocs": [
+    {
+      "type": "sha256",
+      "value": "6D6BA2BC9AD414837826F7278BC3E0116F1AEDA02D0C2284ED65819F5D9180A8",
+      "name": "dpr8q2.exe",
+      "size": 149320,
+      "note": "host exe, unpacked from ooo.jpg"
+    },
+    {
+      "type": "sha256",
+      "value": "AFBAA946F34DA2A41218D288461EEA42CB8991F3172B2A3811981061EBF3EF2D",
+      "name": "XPSPLOG.dll",
+      "size": 4812816,
+      "note": "side-loaded DLL, unpacked from t2t.jpg"
+    },
+    {
+      "type": "sha256",
+      "value": "8359C28362F9B1361F0768D930508845D0B13615B8246A145FDCD4C6229CB95B",
+      "name": "image.png",
+      "size": 5124053,
+      "note": "payload with trailing PE, unpacked from t3t.jpg"
+    },
+    {
+      "type": "sha256",
+      "value": "310A1B9D63AEF275C93B3387A2652EE2261DC1A8E4A8B4537DBE03DBAE79B955",
+      "name": "image.dll",
+      "size": 5122560,
+      "note": "PE from the tail of image.png"
+    },
+    {
+      "type": "sha256",
+      "value": "4F67662AE285337B17E537147E4783A6F307B25D61B362E7908B2595C4188F2A",
+      "name": "rundll32.dat!Edge",
+      "size": 364544,
+      "note": "second-layer PE unpacked from ff4.jpg"
+    },
+    {
+      "type": "sha256",
+      "value": "8A39F8CD0918FB04EBF9E78053DFFB5E15E73F3E48FB1C824A0A13581AC75041",
+      "name": "drops.jpg shellcode (x64)",
+      "size": 26629,
+      "note": "trailing shellcode of drops.jpg"
+    },
+    {
+      "type": "sha256",
+      "value": "EF57282C95B373BC7DB949D51C06E5AE54C20A7FC10FA28D3FF2C38466CE01E3",
+      "name": "XPSPLOG_loaded_dump.bin",
+      "size": 7643136,
+      "note": "in-memory image (32-bit)"
+    },
+    {
+      "type": "sha256",
+      "value": "3DFBBE100509FEFC9CE81A74A7BA57EEF498F402B6F983BDDAC8AC1BCD900621",
+      "name": "image_loaded_dump.bin",
+      "size": 8310784,
+      "note": "in-memory image"
+    },
+    {
+      "type": "sha256",
+      "value": "8D0379B49E1BEF29FCE65CF3313739EA818DBD90FA3F87775DD20C3CED6A7370",
+      "name": "dpr8q2_tail_rc4.bin",
+      "size": 5640,
+      "note": "RC4 decrypted host tail"
+    },
+    {
+      "type": "sha256",
+      "value": "45F102081E6671AC26678BB112AC0FBB29801E8FB0AC624915D355B0211E9654",
+      "name": "f.dat",
+      "size": 879,
+      "note": "config table (DWORD-chain XOR)"
+    },
+    {
+      "type": "sha256",
+      "value": "9C90B94E087ADC1EA481591144E122518A3815AC4EB4D74F45BE5F7F06DE7898",
+      "name": "f.dat.dec.bin",
+      "size": 879,
+      "note": "decoded f.dat"
+    },
+    {
+      "type": "path",
+      "value": "C:\\Program Files (x86)\\<6 random alnum>\\<6 random>.exe",
+      "note": "file path / file name"
+    },
+    {
+      "type": "path",
+      "value": "C:\\Windows\\Temp\\ranchserv.jpg",
+      "note": "file path / file name"
+    },
+    {
+      "type": "path",
+      "value": "C:\\Program Files\\Common Files\\scvhost.exe",
+      "note": "file path / file name"
+    },
+    {
+      "type": "path",
+      "value": "C:\\Users\\Public\\ss-cn-hangzhou.aliyuncs.com\\qd.d",
+      "note": "file path / file name"
+    },
+    {
+      "type": "path",
+      "value": "Music\\destopbak.",
+      "note": "file path / file name"
+    },
+    {
+      "type": "path",
+      "value": "T:\\Gifxird Wzcvj (o86)\\",
+      "note": "file path / file name"
+    },
+    {
+      "type": "path",
+      "value": "C:\\lab\\landed\\Iuv50J.exe",
+      "note": "file path / file name"
+    },
+    {
+      "type": "path",
+      "value": "C:\\lab\\1j55HbLv\\6FED315j.exe",
+      "note": "file path / file name"
+    },
+    {
+      "type": "path",
+      "value": "C:\\lab\\xps_test\\dpr8q2.exe",
+      "note": "file path / file name"
+    },
+    {
+      "type": "registry",
+      "value": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "note": "registry key"
+    },
+    {
+      "type": "registry",
+      "value": "HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths",
+      "note": "registry key"
+    },
+    {
+      "type": "registry",
+      "value": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "note": "registry key"
+    },
+    {
+      "type": "registry",
+      "value": "SOFTWARE\\JDBCC",
+      "note": "registry key"
+    },
+    {
+      "type": "registry",
+      "value": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\ConsentPromptBehaviorAdmin",
+      "note": "registry key"
+    },
+    {
+      "type": "registry",
+      "value": "HKCU\\Software\\Micrkusite",
+      "note": "registry key"
+    },
+    {
+      "type": "registry_value",
+      "value": "ehost",
+      "note": "HKCU\\Software\\Micrkusite value name"
+    },
+    {
+      "type": "registry_value",
+      "value": "ehost1",
+      "note": "HKCU\\Software\\Micrkusite value name"
+    },
+    {
+      "type": "registry_value",
+      "value": "ehost2",
+      "note": "HKCU\\Software\\Micrkusite value name"
+    },
+    {
+      "type": "registry_value",
+      "value": "dint",
+      "note": "HKCU\\Software\\Micrkusite value name"
+    },
+    {
+      "type": "registry_value",
+      "value": "assion",
+      "note": "HKCU\\Software\\Micrkusite value name"
+    },
+    {
+      "type": "registry_value",
+      "value": "ftime",
+      "note": "HKCU\\Software\\Micrkusite value name"
+    },
+    {
+      "type": "service",
+      "value": "TCLService",
+      "note": "kernel-driver service"
+    },
+    {
+      "type": "scheduled_task",
+      "value": "Task1",
+      "note": "scheduled task"
+    },
+    {
+      "type": "scheduled_task",
+      "value": "MicrosoftEdgeUpdateTask<6-8 alnum>",
+      "note": "scheduled task"
+    },
+    {
+      "type": "device",
+      "value": "\\\\.\\TrueSight",
+      "note": "driver device path"
+    },
+    {
+      "type": "ioctl",
+      "value": "0x22E044",
+      "note": "DeviceIoControl code"
+    },
+    {
+      "type": "ip",
+      "value": "8.218.106.149",
+      "note": "final C2, TCP/7000"
+    },
+    {
+      "type": "domain",
+      "value": "2027mz.oss-cn-hangzhou.aliyuncs.com",
+      "note": "OSS config/payload endpoint"
+    },
+    {
+      "type": "domain",
+      "value": "xi12gd.oss-cn-beijing.aliyuncs.com",
+      "note": "OSS config/payload endpoint"
+    },
+    {
+      "type": "url_path",
+      "value": "/gp.dat",
+      "note": "URL suffix used on the OSS host"
+    },
+    {
+      "type": "url_path",
+      "value": "/f.dat",
+      "note": "URL suffix used on the OSS host"
+    },
+    {
+      "type": "url_path",
+      "value": "/drops.jpg",
+      "note": "URL suffix used on the OSS host"
+    },
+    {
+      "type": "url_path",
+      "value": "/ooo.jpg",
+      "note": "URL suffix used on the OSS host"
+    },
+    {
+      "type": "url_path",
+      "value": "/t2t.jpg",
+      "note": "URL suffix used on the OSS host"
+    },
+    {
+      "type": "url_path",
+      "value": "/t3t.jpg",
+      "note": "URL suffix used on the OSS host"
+    },
+    {
+      "type": "url_path",
+      "value": "/ff4.jpg",
+      "note": "URL suffix used on the OSS host"
+    },
+    {
+      "type": "user_agent",
+      "value": "OneDrive",
+      "note": "HTTP User-Agent (masquerade)"
+    },
+    {
+      "type": "export",
+      "value": "XPSPLOG_1",
+      "note": "PE export name"
+    },
+    {
+      "type": "export",
+      "value": "XPSPLOG_2",
+      "note": "PE export name"
+    },
+    {
+      "type": "export",
+      "value": "XPSPLOG_3",
+      "note": "PE export name"
+    },
+    {
+      "type": "export",
+      "value": "XPSPLOG_4",
+      "note": "PE export name"
+    },
+    {
+      "type": "export",
+      "value": "XPSPLOG_5",
+      "note": "PE export name"
+    },
+    {
+      "type": "export",
+      "value": "XPSPLOG_6",
+      "note": "PE export name"
+    },
+    {
+      "type": "export",
+      "value": "XPSPLOG_7",
+      "note": "PE export name"
+    },
+    {
+      "type": "export",
+      "value": "XPSPLOG_8",
+      "note": "PE export name"
+    },
+    {
+      "type": "export",
+      "value": "PhilipsCoInitialize",
+      "note": "PE export name"
+    },
+    {
+      "type": "export",
+      "value": "Edge",
+      "note": "PE export name"
+    },
+    {
+      "type": "pdb",
+      "value": "F:\\4.7.471.07\\Sources\\_bin\\32\\Release\\PhilipsSpeechDriverConfiguration.pdb",
+      "note": "PDB path"
+    },
+    {
+      "type": "mutex",
+      "value": "Global\\MyApp_ElevatedMutex",
+      "note": "mutex name"
+    },
+    {
+      "type": "mutex",
+      "value": "Global\\MyApp_ElevatedReady",
+      "note": "mutex name"
+    },
+    {
+      "type": "guid",
+      "value": "2FABA4C7-4DA9-4013-9697-20CC3FD40F85",
+      "note": "CLSID / IID / interface reference"
+    },
+    {
+      "type": "guid",
+      "value": "0F87369F-A4E5-4CFC-BD3E-73E6154572DD",
+      "note": "CLSID / IID / interface reference"
+    },
+    {
+      "type": "guid",
+      "value": "4C3D624D-FD6B-49A3-B9B7-09CB3CD3F047",
+      "note": "CLSID / IID / interface reference"
+    },
+    {
+      "type": "guid",
+      "value": "86D35949-83C9-4044-B424-DB363231FD0C",
+      "note": "CLSID / IID / interface reference"
+    }
+  ],
+  "ttps": [
+    {
+      "tactic": "Initial Access",
+      "technique_id": "T1204.002",
+      "technique": "User Execution: Malicious File",
+      "evidence": "decoy dpr8q2.exe / 6FED315j.exe executed by the user; /tad delivery chain"
+    },
+    {
+      "tactic": "Execution",
+      "technique_id": "T1059.003",
+      "technique": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": "batch loop over wuauserv UsoSvc uhssvc WaaSMedicSvc (sections 321-335)"
+    },
+    {
+      "tactic": "Execution",
+      "technique_id": "T1059.001",
+      "technique": "Command and Scripting Interpreter: PowerShell",
+      "evidence": "schtasks Task1; Add-MpPreference exclusion commands"
+    },
+    {
+      "tactic": "Execution",
+      "technique_id": "T1574.002",
+      "technique": "Hijack Execution Flow: DLL Side-Loading",
+      "evidence": "XPSPLOG.dll and rundll32.dat!Edge loading chain; ff4 second-layer thumbs!Edge"
+    },
+    {
+      "tactic": "Persistence",
+      "technique_id": "T1547.001",
+      "technique": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": "HKCU Run values Alibaba SecurityHealtha/b/c -> C:\\lab\\1j55HbLv\\6FED315j.exe; Tencent SecurityHealth"
+    },
+    {
+      "tactic": "Persistence",
+      "technique_id": "T1053.005",
+      "technique": "Scheduled Task/Job: Scheduled Task",
+      "evidence": "MicrosoftEdgeUpdateTask (COM ITaskService and RPC via atsvc \\pipe\\atsvc), Trigger1/2/3, PT0S/PT1M, S-1-5-18; schtasks Task1"
+    },
+    {
+      "tactic": "Persistence",
+      "technique_id": "T1543.003",
+      "technique": "Create or Modify System Process: Windows Service",
+      "evidence": "TCLService (KERNEL_DRIVER, AUTO_START, path C:\\Windows\\Temp\\ranchserv.jpg)"
+    },
+    {
+      "tactic": "Privilege Escalation",
+      "technique_id": "T1068",
+      "technique": "Exploitation for Privilege Escalation",
+      "evidence": "BYOVD TrueSight.sys (9 IOCTLs, 155 AV names)"
+    },
+    {
+      "tactic": "Defense Evasion",
+      "technique_id": "T1562.001",
+      "technique": "Impair Defenses: Disable or Modify Tools",
+      "evidence": "net stop, sc config start= disabled, sc failure, Defender exclusions, icacls (12 commands)"
+    },
+    {
+      "tactic": "Defense Evasion",
+      "technique_id": "T1490",
+      "technique": "Inhibit System Recovery",
+      "evidence": "vssadmin delete shadows /all /quiet"
+    },
+    {
+      "tactic": "Defense Evasion",
+      "technique_id": "T1055",
+      "technique": "Process Injection",
+      "evidence": "VirtualAllocEx RWX + CreateRemoteThread (shellcode 8A39F8CD...)"
+    },
+    {
+      "tactic": "Defense Evasion",
+      "technique_id": "T1112",
+      "technique": "Modify Registry",
+      "evidence": "HKCU\\Software\\Micrkusite ehost..ehost5 / dint / assion"
+    },
+    {
+      "tactic": "Discovery",
+      "technique_id": "T1057",
+      "technique": "Process Discovery",
+      "evidence": "Toolhelp32 snapshot (55 processes / 544 threads)"
+    },
+    {
+      "tactic": "Discovery",
+      "technique_id": "T1082",
+      "technique": "System Information Discovery",
+      "evidence": "machine and system information sampling"
+    },
+    {
+      "tactic": "Discovery",
+      "technique_id": "T1012",
+      "technique": "Query Registry",
+      "evidence": "registry enumeration (Desktop\\NameSpace, IRundown {00000134})"
+    },
+    {
+      "tactic": "Discovery",
+      "technique_id": "T1518.001",
+      "technique": "Software Discovery: Security Software Discovery",
+      "evidence": "360 family check; 155-entry AV list fed to TrueSight.sys"
+    },
+    {
+      "tactic": "Discovery",
+      "technique_id": "T1083",
+      "technique": "File and Directory Discovery",
+      "evidence": "thumbs.db probe; directory enumeration"
+    },
+    {
+      "tactic": "Command and Control",
+      "technique_id": "T1071.001",
+      "technique": "Command and Control: Web Protocols",
+      "evidence": "/tad over HTTP(S); ehost..ehost5 five endpoints; User-Agent OneDrive"
+    },
+    {
+      "tactic": "Command and Control",
+      "technique_id": "T1573",
+      "technique": "Command and Control: Encrypted Channel",
+      "evidence": "Ed25519 verification (patch 0x31254: 85c0 -> 31c0), response {ptr,size}"
+    },
+    {
+      "tactic": "Command and Control",
+      "technique_id": "T1105",
+      "technique": "Command and Control: Ingress Tool Transfer",
+      "evidence": "image-trailer payload (5-byte EOF metadata + rolling XOR; image.png/image.dll)"
+    },
+    {
+      "tactic": "Lateral Movement",
+      "technique_id": "T1053.005",
+      "technique": "Scheduled Task/Job: Scheduled Task (remote)",
+      "evidence": "atsvc RPC \\pipe\\atsvc registration via RPCScheduleTask.dll"
+    },
+    {
+      "tactic": "Lateral Movement",
+      "technique_id": "T1021",
+      "technique": "Remote Services",
+      "evidence": "OpenSCManagerW(NULL,NULL,0xF003F) -> OpenServiceW(TCLService); MS-SCMR (partial evidence)"
+    },
+    {
+      "tactic": "Lateral Movement",
+      "technique_id": "T1570",
+      "technique": "Lateral Tool Transfer (partial evidence)",
+      "evidence": "service name and pipe primitives located; no remote copy observed"
+    },
+    {
+      "tactic": "Impact",
+      "technique_id": "T1486",
+      "technique": "Data Encrypted for Impact",
+      "evidence": "shadow copy deletion and updater service stop (combined with T1490)"
+    }
+  ],
+  "chain": [
+    {
+      "stage": "delivery",
+      "name": "drops.jpg (trailing shellcode x64)",
+      "detail": "stub executed by the user; loads the staged payload in memory",
+      "sha256": "8A39F8CD0918FB04EBF9E78053DFFB5E15E73F3E48FB1C824A0A13581AC75041"
+    },
+    {
+      "stage": "stage-1",
+      "name": "ooo.jpg -> dpr8q2.exe (149,320 B)",
+      "detail": "image tail decode: [u32 offset][u8 key], rolling XOR; host process starts",
+      "sha256": "6D6BA2BC9AD414837826F7278BC3E0116F1AEDA02D0C2284ED65819F5D9180A8"
+    },
+    {
+      "stage": "stage-1",
+      "name": "t2t.jpg -> XPSPLOG.dll (4,812,816 B)",
+      "detail": "side-loaded DLL exporting XPSPLOG_1..8, imported by the host in order 8,4,7,6,3,2",
+      "sha256": "AFBAA946F34DA2A41218D288461EEA42CB8991F3172B2A3811981061EBF3EF2D"
+    },
+    {
+      "stage": "stage-1",
+      "name": "t3t.jpg -> image.png -> image.dll (5,122,560 B)",
+      "detail": "second layer with export PhilipsCoInitialize; data region holds OSS endpoints",
+      "sha256": "8359C28362F9B1361F0768D930508845D0B13615B8246A145FDCD4C6229CB95B"
+    },
+    {
+      "stage": "stage-1",
+      "name": "ff4.jpg -> rundll32.dat!Edge (364,544 B)",
+      "detail": "second-layer PE; framer uses ((b ^ 0xFC) + 0x31) & 0xFF for C2 traffic",
+      "sha256": "4F67662AE285337B17E537147E4783A6F307B25D61B362E7908B2595C4188F2A"
+    },
+    {
+      "stage": "config",
+      "name": "gp.dat (1,593 B) / f.dat (879 B)",
+      "detail": "gp.dat carries six RC4-encrypted URL slots; f.dat is the DWORD-chain string table",
+      "sha256": "45F102081E6671AC26678BB112AC0FBB29801E8FB0AC624915D355B0211E9654"
+    },
+    {
+      "stage": "persistence",
+      "name": "TCLService driver + scheduled task",
+      "detail": "KERNEL_DRIVER service pointing at C:\\Windows\\Temp\\ranchserv.jpg; MicrosoftEdgeUpdateTask with PT1M repetition; Task1 adds Defender exclusions",
+      "sha256": null
+    },
+    {
+      "stage": "c2",
+      "name": "HTTP /tad + ehost endpoints",
+      "detail": "/tad response is Ed25519-signed and XOR32-encrypted; endpoints from HKCU\\Software\\Micrkusite (ehost..ehost5); traffic to 8.218.106.149:7000",
+      "sha256": null
+    }
+  ],
+  "encoding_constants": [
+    {
+      "name": "image_tail",
+      "description": "trailing 5 bytes: [u32 LE offset][u8 key]; bytes from offset: b ^= key; key++"
+    },
+    {
+      "name": "host_tail",
+      "description": "marker 2DC4BACE4F6AFCED, RC4 key NYGpuKKiU7?[0kt"
+    },
+    {
+      "name": "f.dat",
+      "description": "DWORD-chain XOR, key = last byte of previous ciphertext DWORD"
+    },
+    {
+      "name": "tad",
+      "description": "response XOR32 key 0cab45c1ce622564c8c22cff925fa44d500d7627209e2f5479154463a9e26d9b, Ed25519 signature"
+    },
+    {
+      "name": "edge",
+      "description": "frame bytes: ((b ^ 0xFC) + 0x31) & 0xFF"
+    }
+  ],
+  "notes": {
+    "av_list_entries": 215,
+    "victim_ips_published": 0,
+    "victim_ips_note": "aggregate counts only were collected; no victim IP is published",
+    "defensive_use_only": true
+  }
+}

@@ -1,0 +1,25 @@
+tactic,technique_id,technique,evidence
+Initial Access,T1204.002,User Execution: Malicious File,decoy dpr8q2.exe / 6FED315j.exe executed by the user; /tad delivery chain
+Execution,T1059.003,Command and Scripting Interpreter: Windows Command Shell,batch loop over wuauserv UsoSvc uhssvc WaaSMedicSvc (sections 321-335)
+Execution,T1059.001,Command and Scripting Interpreter: PowerShell,schtasks Task1; Add-MpPreference exclusion commands
+Execution,T1574.002,Hijack Execution Flow: DLL Side-Loading,XPSPLOG.dll and rundll32.dat!Edge loading chain; ff4 second-layer thumbs!Edge
+Persistence,T1547.001,Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder,HKCU Run values Alibaba SecurityHealtha/b/c -> C:\lab\1j55HbLv\6FED315j.exe; Tencent SecurityHealth
+Persistence,T1053.005,Scheduled Task/Job: Scheduled Task,"MicrosoftEdgeUpdateTask (COM ITaskService and RPC via atsvc \pipe\atsvc), Trigger1/2/3, PT0S/PT1M, S-1-5-18; schtasks Task1"
+Persistence,T1543.003,Create or Modify System Process: Windows Service,"TCLService (KERNEL_DRIVER, AUTO_START, path C:\Windows\Temp\ranchserv.jpg)"
+Privilege Escalation,T1068,Exploitation for Privilege Escalation,"BYOVD TrueSight.sys (9 IOCTLs, 155 AV names)"
+Defense Evasion,T1562.001,Impair Defenses: Disable or Modify Tools,"net stop, sc config start= disabled, sc failure, Defender exclusions, icacls (12 commands)"
+Defense Evasion,T1490,Inhibit System Recovery,vssadmin delete shadows /all /quiet
+Defense Evasion,T1055,Process Injection,VirtualAllocEx RWX + CreateRemoteThread (shellcode 8A39F8CD...)
+Defense Evasion,T1112,Modify Registry,HKCU\Software\Micrkusite ehost..ehost5 / dint / assion
+Discovery,T1057,Process Discovery,Toolhelp32 snapshot (55 processes / 544 threads)
+Discovery,T1082,System Information Discovery,machine and system information sampling
+Discovery,T1012,Query Registry,"registry enumeration (Desktop\NameSpace, IRundown {00000134})"
+Discovery,T1518.001,Software Discovery: Security Software Discovery,360 family check; 155-entry AV list fed to TrueSight.sys
+Discovery,T1083,File and Directory Discovery,thumbs.db probe; directory enumeration
+Command and Control,T1071.001,Command and Control: Web Protocols,/tad over HTTP(S); ehost..ehost5 five endpoints; User-Agent OneDrive
+Command and Control,T1573,Command and Control: Encrypted Channel,"Ed25519 verification (patch 0x31254: 85c0 -> 31c0), response {ptr,size}"
+Command and Control,T1105,Command and Control: Ingress Tool Transfer,image-trailer payload (5-byte EOF metadata + rolling XOR; image.png/image.dll)
+Lateral Movement,T1053.005,Scheduled Task/Job: Scheduled Task (remote),atsvc RPC \pipe\atsvc registration via RPCScheduleTask.dll
+Lateral Movement,T1021,Remote Services,"OpenSCManagerW(NULL,NULL,0xF003F) -> OpenServiceW(TCLService); MS-SCMR (partial evidence)"
+Lateral Movement,T1570,Lateral Tool Transfer (partial evidence),service name and pipe primitives located; no remote copy observed
+Impact,T1486,Data Encrypted for Impact,shadow copy deletion and updater service stop (combined with T1490)
